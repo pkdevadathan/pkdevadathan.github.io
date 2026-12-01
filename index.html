@@ -1,1125 +1,284 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Devadathan P K · TPM · AI Workflows</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devadathan P K: technical program manager for AI workflows</title>
+<meta name="description" content="TPM intern at Tesla and Purdue engineering management student, open to full-time TPM, product and AI program roles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Devadathan P K: technical program manager for AI workflows">
+<meta property="og:description" content="TPM intern at Tesla and Purdue engineering management student, open to full-time TPM, product and AI program roles.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c3d7e5">
+<link rel="canonical" href="https://pkdevadathan.github.io/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #c3d7e5; --p-surface: #d0e0eb; --p-ink: #141414; --p-muted: #4a5068;
+  --p-accent: #0f5257; --p-accent-ink: #ffffff; --p-action: #0f5257; --p-action-ink: #ffffff;
+  --p-inv-bg: #141414; --p-inv-surface: #1e1f20; --p-inv-ink: #c3d7e5; --p-inv-muted: #808b94;
+  --p-inv-accent: #c3d7e5; --p-inv-accent-ink: #141414; --p-inv-action: #c3d7e5; --p-inv-action-ink: #141414;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}
+</style>
+<style>
+  /* page CSS: the career timeline (a visual), the project card art, the tools panel, the certificate frame */
+  .tl { display: grid; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  .tl__row { display: grid; grid-template-columns: 56px 200px minmax(0, 1fr); align-items: center; gap: var(--s-4); }
+  .tl__logo { width: 56px; height: 36px; border-radius: var(--r-sm); background: #fff; display: grid; place-items: center; overflow: hidden; font: 500 13px/1 var(--font-text); }
+  .tl__logo img { max-width: 44px; max-height: 26px; object-fit: contain; }
+  .tl__label { font-weight: 500; line-height: 1.3; }
+  .tl__label small { display: block; font-weight: 400; font-size: var(--t-label); color: var(--muted); }
+  .tl__track { position: relative; height: 16px; background: repeating-linear-gradient(90deg, rgb(20 20 20 / 0.12) 0 1px, transparent 1px calc(100% / 6)); }
+  .tl__bar { position: absolute; top: 2px; bottom: 2px; left: var(--a); width: var(--w); min-width: 8px; border-radius: 4px; background: var(--accent); }
+  .tl__bar--study { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+  .tl__bar--now { background: linear-gradient(90deg, var(--accent) 60%, rgb(15 82 87 / 0.35)); }
+  @media (max-width: 1279px) { .tl { padding: var(--s-5); } }
+  .tl__axis { margin-top: calc(-1 * var(--s-2)); }
+  .tl__years { height: auto; background: none; display: grid; grid-template-columns: repeat(6, 1fr); font-size: var(--t-label); color: var(--muted); }
+  .work-rows { margin-top: 0; }
+  .work-rows > li > p { max-width: none; }
+  .work-rows .role { font-weight: 400; }
+  .card__art { --p-h: 140px; height: var(--p-h); margin: 0 0 var(--s-5); display: flex; align-items: center; justify-content: center; gap: var(--s-5); border-radius: var(--r-md); background: var(--g-main, var(--bg)); }
+  .card__art img { width: 48px; height: 48px; }
+  .card__art--type span { font: var(--display-weight) 72px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--accent); }
+  .card__meta { color: var(--muted); font-size: var(--t-small); }
+  #projects .card { align-content: start; }
+  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); min-height: 420px; }
+  .tools span { display: grid; justify-items: center; gap: var(--s-3); font-size: var(--t-small); font-weight: 500; text-align: center; }
+  .tools img { width: 40px; height: 40px; }
+  .certs { background: #fff; min-width: 0; }
+  .certs .frame__img { object-fit: contain; padding: var(--s-5); }
+  @media (min-width: 640px) and (max-width: 1023px) { #projects .card { grid-column: span 6; } }
+  @media (max-width: 1023px) { .certs { aspect-ratio: 4 / 3; } }
+  @media (max-width: 639px) {
+    .tl { padding: var(--s-5); gap: var(--s-3); }
+    .tl__row { grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-3); }
+    .tl__logo { display: none; }
+    .tl__label { font-size: var(--t-small); }
+    .tl__years > span { min-width: 0; white-space: nowrap; }
+    .tl__years > span:nth-child(even) { font-size: 0; }
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s-6); min-height: 560px; align-content: space-evenly; }
+    .card__art { --p-h: 96px; }
+    .work-rows > li, #education .rows > li { grid-template-columns: minmax(0, 1fr); }
+    .work-rows .rows__value, #education .rows__value { grid-column: 1; grid-row: 2; text-align: left; font-size: var(--t-small); }
+    .work-rows > li > p, #education .rows > li > p { grid-row: 3; }
+    #education .certs { height: auto; width: 100%; align-self: start; }
+    .hero .ly-float { display: none; }
+  }
+</style>
 
-    :root {
-      --bg: #ffffff;
-      --bg-elev: #f7f9fc;
-      --surface: #ffffff;
-      --surface-soft: rgba(255, 255, 255, 0.78);
-      --border: rgba(15, 23, 42, 0.12);
-      --text: #0b1220;
-      --muted: #4b5563;
-      --accent: #4f46e5;
-      --accent2: #14b8a6;
-      --accent3: #0284c7;
-      --shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(1100px 600px at -10% -20%, rgba(79,70,229,0.14) 0%, transparent 55%),
-        radial-gradient(900px 500px at 110% -10%, rgba(20,184,166,0.12) 0%, transparent 55%),
-        var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    /* --- NAV --- */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 5vw;
-      backdrop-filter: blur(14px);
-      background: rgba(255, 255, 255, 0.72);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    }
-    .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 800; font-size: 1.05rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted);
-      font-size: 0.9rem; font-weight: 400;
-      transition: color 0.2s, transform 0.2s;
-      letter-spacing: 0.02em;
-    }
-    .nav-links a:hover { color: var(--text); transform: translateY(-1px); }
-
-    /* --- HERO --- */
-    #hero {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 3rem;
-      padding: 8rem 5vw 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 58% 52% at 72% 36%, rgba(79,70,229,0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 44% at 18% 72%, rgba(20,184,166,0.12) 0%, transparent 62%),
-        radial-gradient(ellipse 30% 34% at 55% 82%, rgba(2,132,199,0.09) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(164, 184, 255, 0.12) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(164, 184, 255, 0.12) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
-      opacity: 0.18;
-    }
-    .hero-content {
-      position: relative;
-      max-width: 780px;
-      flex: 1 1 520px;
-      background: rgba(255, 255, 255, 0.74);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 24px;
-      padding: clamp(1.4rem, 3vw, 2.4rem);
-      box-shadow: var(--shadow);
-    }
-    .hero-profile {
-      position: relative;
-      width: min(380px, 42vw);
-      z-index: 1;
-    }
-    .hero-photo {
-      width: 100%;
-      display: block;
-      max-height: 480px;
-      object-fit: cover;
-      border-radius: 26px;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
-      background: #fff;
-    }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(79,70,229,0.09);
-      border: 1px solid rgba(79,70,229,0.22);
-      color: var(--accent);
-      padding: 0.35rem 0.9rem; border-radius: 100px;
-      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em;
-      text-transform: uppercase; margin-bottom: 1.5rem;
-      animation: fadeUp 0.6s ease both;
-    }
-    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      font-weight: 800;
-      line-height: 1.0;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-    h1 .line2 { color: var(--muted); }
-    h1 em { font-style: normal; color: var(--accent); }
-
-    .hero-desc {
-      font-size: 1.1rem; color: var(--muted); font-weight: 300;
-      max-width: 560px; margin-bottom: 2.5rem; line-height: 1.7;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-    .hero-desc strong { font-weight: 400; }
-    .hero-tagline {
-      display: flex; flex-wrap: wrap; align-items: baseline;
-      gap: 0.25rem 1rem;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.35rem, 3.5vw, 2rem);
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      max-width: 720px;
-    }
-    .hero-tagline .hero-beat { white-space: nowrap; }
-    .hero-tagline .hero-dot { color: var(--accent); font-weight: 800; }
-    .hero-ctas {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-      animation: fadeUp 0.6s 0.3s ease both;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.78rem 1.45rem; border-radius: 11px;
-      font-size: 0.9rem; font-weight: 500; text-decoration: none;
-      transition: all 0.22s; cursor: pointer; border: none;
-    }
-    .btn-primary {
-      background: linear-gradient(120deg, var(--accent), #6d95ff);
-      color: #fff;
-      box-shadow: 0 10px 28px rgba(79,70,229,0.22);
-    }
-    .btn-primary:hover { box-shadow: 0 14px 34px rgba(79,70,229,0.35); transform: translateY(-2px); }
-    .btn-outline {
-      background: rgba(255,255,255,0.82);
-      color: var(--text);
-      border: 1px solid rgba(79,70,229,0.22);
-    }
-    .btn-outline:hover { border-color: rgba(79,70,229,0.42); background: rgba(79,70,229,0.10); transform: translateY(-2px); }
-
-    .hero-stats {
-      display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem;
-      border-top: 1px solid var(--border);
-      animation: fadeUp 0.6s 0.4s ease both;
-    }
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-      font-size: 2rem; color: var(--text); letter-spacing: -0.03em;
-    }
-    .stat-num span { color: var(--accent); }
-    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.03em; }
-
-    @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: none; } }
-
-    /* --- SECTIONS --- */
-    section { padding: 6.5rem 5vw; }
-    section > .section-label,
-    section > h2,
-    section > .exp-grid,
-    section > .projects-grid,
-    section > .skills-layout,
-    section > .edu-grid,
-    section > .contact-wrapper {
-      max-width: 1120px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .section-label {
-      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--accent2); font-weight: 500; margin-bottom: 1rem;
-    }
-    h2 {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-      font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em;
-      line-height: 1.1; margin-bottom: 3rem;
-    }
-
-    /* --- EXPERIENCE --- */
-    #experience {
-      background: linear-gradient(180deg, #ffffff, #f6f7fb);
-      border-top: 1px solid rgba(15,23,42,0.06);
-      border-bottom: 1px solid rgba(15,23,42,0.06);
-    }
-    .exp-grid { display: flex; flex-direction: column; gap: 2px; }
-    .exp-card {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 16px; padding: 2rem 2.3rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      position: relative; overflow: hidden;
-      backdrop-filter: blur(4px);
-    }
-    .exp-card::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-      width: 3px; background: var(--accent); opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .exp-card:hover { border-color: rgba(79,70,229,0.32); box-shadow: 0 18px 45px rgba(79,70,229,0.12); }
-    .exp-card:hover::before { opacity: 1; }
-    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
-    .exp-title {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.1rem;
-    }
-    .exp-meta { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
-    .exp-company { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
-    .exp-date { color: var(--muted); font-size: 0.8rem; }
-    .exp-loc { color: var(--muted); font-size: 0.8rem; }
-    .org-logo-stack { display: inline-flex; align-items: center; gap: 0.35rem; }
-    .org-logo { height: 22px; width: auto; object-fit: contain; display: block; }
-    .tag {
-      display: inline-block; padding: 0.2rem 0.65rem;
-      border-radius: 100px; font-size: 0.75rem; font-weight: 500;
-      background: rgba(79,70,229,0.09); color: var(--accent);
-      border: 1px solid rgba(79,70,229,0.18);
-    }
-    .tag.green { background: rgba(20,184,166,0.10); color: var(--accent2); border-color: rgba(20,184,166,0.22); }
-    .exp-bullets { margin-top: 1.2rem; padding-left: 1rem; }
-    .exp-bullets li {
-      color: var(--muted); font-size: 0.92rem; margin-bottom: 0.5rem; line-height: 1.6;
-      position: relative;
-    }
-    .exp-bullets li::marker { color: var(--accent); }
-    .exp-bullets li strong { color: var(--text); font-weight: 400; }
-    .exp-nested { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
-    .exp-nested-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--muted); margin-bottom: 1.2rem; }
-    .rotation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .rotation-card {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(15,23,42,0.10);
-      border-radius: 12px; padding: 1.2rem 1.4rem;
-    }
-    .rotation-brand {
-      display: flex; align-items: center; min-height: 42px;
-      margin-bottom: 0.95rem;
-    }
-    .rotation-brand img {
-      max-height: 38px; max-width: 100%; width: auto;
-      object-fit: contain; object-position: left center;
-      display: block;
-    }
-    .rotation-brand--dark {
-      background: linear-gradient(180deg, #0f2744, #0a1830);
-      margin: -1.2rem -1.4rem 1rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 12px 12px 0 0;
-      min-height: 52px;
-      justify-content: center;
-    }
-    .rotation-brand--dark img {
-      max-height: 30px;
-      object-position: center;
-    }
-    .rotation-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.6rem; color: var(--text); }
-    .rotation-bullets { padding-left: 1rem; }
-    .rotation-bullets li { color: var(--muted); font-size: 0.83rem; line-height: 1.55; margin-bottom: 0.35rem; }
-    .rotation-bullets li strong { color: var(--text); font-weight: 400; }
-
-    /* --- PROJECTS --- */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
-    .project-card {
-      background: linear-gradient(160deg, rgba(79,70,229,0.06), rgba(255,255,255,0.92));
-      border: 1px solid var(--border);
-      border-radius: 18px; padding: 2rem;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-      position: relative; overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15,23,42,0.08);
-    }
-    .project-card::after {
-      content: ''; position: absolute; top: 0; right: 0;
-      width: 120px; height: 120px;
-      background: radial-gradient(circle at top right, rgba(79,70,229,0.18), transparent 70%);
-      pointer-events: none;
-    }
-    .project-card:hover { border-color: rgba(79,70,229,0.42); transform: translateY(-5px); box-shadow: 0 22px 48px rgba(15,23,42,0.12); }
-    .project-icon { font-size: 1.8rem; margin-bottom: 1rem; }
-    .project-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.75rem; }
-    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.2rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .project-logo-wrap { display: flex; align-items: center; height: 48px; margin-bottom: 0.6rem; }
-    .project-org-logo { max-height: 40px; width: auto; display: block; }
-
-    /* --- SKILLS --- */
-    #skills {
-      background: linear-gradient(180deg, #ffffff, #f7f8ff);
-      border-top: 1px solid rgba(15,23,42,0.06);
-      border-bottom: 1px solid rgba(15,23,42,0.06);
-    }
-    .skills-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-    .skill-group {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem;
-      box-shadow: 0 10px 24px rgba(15,23,42,0.06);
-    }
-    .skill-group-title {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--accent2); margin-bottom: 1rem;
-    }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-pill {
-      background: rgba(255,255,255,0.88);
-      border: 1px solid rgba(15,23,42,0.10);
-      color: var(--text); padding: 0.3rem 0.8rem; border-radius: 6px;
-      font-size: 0.82rem; transition: all 0.2s;
-    }
-    .skill-pill:hover { background: rgba(79,70,229,0.08); border-color: rgba(79,70,229,0.22); color: var(--text); }
-
-    /* --- EDUCATION --- */
-    .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .edu-card {
-      background: linear-gradient(160deg, rgba(255,255,255,0.95), rgba(79,70,229,0.04)); border: 1px solid var(--border);
-      border-radius: 16px; padding: 2rem;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-    .edu-card:hover {
-      border-color: rgba(79,70,229,0.38);
-      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.10);
-      transform: translateY(-3px);
-    }
-    .edu-logo-wrap {
-      display: flex; align-items: center; justify-content: flex-start;
-      min-height: 52px; margin-bottom: 1rem;
-    }
-    .edu-school-logo {
-      max-height: 52px; max-width: min(220px, 100%); width: auto;
-      object-fit: contain; object-position: left center; display: block;
-    }
-    .edu-degree { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; }
-    .edu-school { color: var(--accent); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; }
-    .edu-dates { color: var(--muted); font-size: 0.82rem; margin-bottom: 1rem; }
-    .edu-gpa {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(0,212,170,0.1); color: var(--accent2);
-      border: 1px solid rgba(0,212,170,0.2);
-      padding: 0.3rem 0.8rem; border-radius: 100px;
-      font-size: 0.82rem; font-weight: 500;
-    }
-    .edu-highlights { margin-top: 1rem; }
-    .edu-highlights p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-
-    /* --- CERTIFICATIONS --- */
-    #certifications {
-      background: linear-gradient(180deg, #ffffff, #f7f8ff);
-      border-top: 1px solid rgba(15,23,42,0.06);
-      border-bottom: 1px solid rgba(15,23,42,0.06);
-    }
-    .cert-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-    .cert-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .cert-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(79,70,229,0.42);
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.10);
-    }
-    .cert-image {
-      display: block;
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      object-position: center top;
-      border-bottom: 1px solid rgba(15,23,42,0.08);
-      background: rgba(255,255,255,0.95);
-    }
-    .cert-content { padding: 1rem 1rem 1.1rem; }
-    .cert-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.98rem;
-      margin-bottom: 0.25rem;
-    }
-    .cert-meta {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .cert-link {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      margin-top: 0.85rem;
-      font-size: 0.85rem;
-      color: var(--accent);
-      text-decoration: none;
-      border: 1px solid rgba(79,70,229,0.22);
-      background: rgba(79,70,229,0.06);
-      padding: 0.45rem 0.75rem;
-      border-radius: 999px;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .cert-link:hover {
-      transform: translateY(-1px);
-      border-color: rgba(79,70,229,0.42);
-      background: rgba(79,70,229,0.10);
-    }
-
-    /* --- CONTACT --- */
-    #contact { text-align: center; }
-    .contact-wrapper { max-width: 600px; margin: 0 auto; }
-    .contact-desc { color: var(--muted); margin-bottom: 2.5rem; font-size: 1rem; line-height: 1.7; }
-    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .contact-link {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.75rem 1.5rem; border-radius: 10px;
-      border: 1px solid var(--border); color: var(--text);
-      text-decoration: none; font-size: 0.9rem;
-      transition: all 0.2s;
-      background: rgba(255,255,255,0.88);
-    }
-    .contact-link:hover {
-      border-color: rgba(79,70,229,0.38);
-      color: var(--text);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.10);
-      transform: translateY(-2px);
-    }
-    .contact-link svg { width: 18px; height: 18px; fill: currentColor; }
-
-    /* --- FOOTER --- */
-    footer {
-      text-align: center; padding: 2rem 5vw;
-      border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.82rem;
-      background: rgba(247, 249, 252, 0.9);
-    }
-
-    /* --- SCROLL REVEAL --- */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* --- MOBILE --- */
-    @media (max-width: 640px) {
-      nav { padding: 1rem 4vw; }
-      .nav-links { display: none; }
-      .hero-content { border-radius: 18px; padding: 1.2rem; }
-      #hero { flex-direction: column; gap: 1.5rem; }
-      .hero-profile { width: min(340px, 86vw); order: -1; }
-      .nav-logo { font-size: 1rem; }
-      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
-      section { padding: 4rem 5vw; }
-      .exp-header { flex-direction: column; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .cert-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#hero">Dev<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-tag">TPM Intern @ Tesla · Open to Full-Time Roles</div>
-    <h1>
-      Devadathan<br/>
-      <span class="line2">P<em>.</em>K<em>.</em></span>
-    </h1>
-    <p class="hero-desc hero-tagline">
-      <span class="hero-beat">Build<span class="hero-dot">.</span></span>
-      <span class="hero-beat">Ship<span class="hero-dot">.</span></span>
-      <span class="hero-beat">Scale<span class="hero-dot">.</span></span>
-    </p>
-    <div class="hero-ctas">
-      <a href="mailto:pkdevadathan@gmail.com" class="btn btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
-        Get in Touch
-      </a>
-      <a href="https://github.com/pkdevadathan" target="_blank" class="btn btn-outline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/pkdevadathan" target="_blank" class="btn btn-outline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        LinkedIn
-      </a>
+<!-- type: service (a person is hired: technical program manager)
+     deal: hero split (re-dealt: photo needed the map picture, film needs a film), nav nav-split, close close-type,
+     footer footer-dark, rhythm space, buttons tonal, mark dots, palette swap-pastels, type hanken (source-serif failed hero-lines at 1440)
+     moments: word-highlight in #path -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Devadathan P K</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#work">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#skills">Skills</a></div>
+      <div class="nav__item"><a class="nav__link" href="#education">Education</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:pkdevadathan@gmail.com">Email me</a>
     </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">80<span>%</span></div>
-        <div class="stat-label">Effort Cut (Tesla)</div>
-      </div>
-      <div>
-        <div class="stat-num">$76<span>K</span></div>
-        <div class="stat-label">Savings Approved</div>
-      </div>
-      <div>
-        <div class="stat-num">$240<span>K</span></div>
-        <div class="stat-label">Revenue Generated</div>
-      </div>
-      <div>
-        <div class="stat-num">4.0</div>
-        <div class="stat-label">GPA at Purdue</div>
-      </div>
-    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
-  <div class="hero-profile">
-    <img
-      class="hero-photo"
-      src="assets/profile.png"
-      alt="Devadathan P K headshot"
-      loading="eager"
-    />
-  </div>
-</section>
+</header>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-label">Where I've Worked</div>
-  <h2>Experience</h2>
-  <div class="exp-grid reveal">
-
-    <!-- Tesla -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">TPM, AI Workflows, Business Planning & Market Insights Intern</div>
-          <div class="exp-meta">
-            <span class="exp-company">Tesla</span>
-            <span class="exp-loc">· Indianapolis, IN</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Sep 2026 to Present</span>
-          <span class="tag green">Current</span>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Open to full-time TPM, product and AI program roles</p>
+        <h1 id="hero-h">Technical program manager for AI workflows</h1>
+        <p class="hero__lead">I’m Devadathan. At Tesla I run an AI localization tool built with five teams; it cut manual effort by 80% across eight markets.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:pkdevadathan@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See my experience</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/profile.png" alt="Portrait of Devadathan P K in a dark suit and striped tie" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="portrait" width="1024" height="682">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Now</span><span>Indianapolis</span></div>
+          <div class="ly-float__title">TPM intern, AI workflows at Tesla</div>
         </div>
       </div>
-      <ul class="exp-bullets">
-        <li>Own an AI localization tool (RAG + MCP) built with <strong>5 stakeholder teams</strong>, gathering requirements from program, engineering, and operations; cut manual effort by <strong>80%</strong> across <strong>8 markets</strong>.</li>
-        <li>Analyzed market data to identify trends and risks: sized LATAM and used-vehicle markets and built pricing and demand scenario models for technical and business audiences.</li>
-        <li>Built an LLM agent on Vertica (text-to-SQL) and competitive-intelligence agents to identify patterns and summarize findings; review AI outputs for accuracy and business relevance before use.</li>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="work-h">Experience. <span class="muted">Six roles since 2022.</span></h2>
+        </div>
+        <div class="tl" data-visual data-diagram="timeline" role="img" aria-label="Timeline from 2022 to 2027: Carrier, Aug 2022 to Jul 2024; Viessmann, Aug 2024 to Dec 2025; Purdue M.S., Jan 2026 to Dec 2027; ISE, Jan to May 2026; Bayer, Kaaro Health, Jan to May 2026; KPIT, Jun to Aug 2026; Tesla, Sep 2026 to now">
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/carrier.png" alt="" width="96" height="48" loading="lazy"></span><span class="tl__label">Carrier</span><span class="tl__track"><span class="tl__bar" style="--a:9.72%;--w:33.33%" title="Carrier, Aug 2022 to Jul 2024"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/viessmann.png" alt="" width="96" height="44" loading="lazy"></span><span class="tl__label">Viessmann</span><span class="tl__track"><span class="tl__bar" style="--a:43.06%;--w:23.61%" title="Viessmann, Aug 2024 to Dec 2025"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/purdue.png" alt="" width="83" height="56" loading="lazy"></span><span class="tl__label">Purdue M.S.</span><span class="tl__track"><span class="tl__bar tl__bar--study" style="--a:66.67%;--w:33.33%" title="Purdue M.S., Jan 2026 to Dec 2027"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/ise.png" alt="" width="70" height="56" loading="lazy"></span><span class="tl__label">ISE</span><span class="tl__track"><span class="tl__bar" style="--a:66.67%;--w:6.94%" title="ISE, Jan to May 2026"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/bayer.png" alt="" width="61" height="56" loading="lazy"></span><span class="tl__label">Bayer, Kaaro Health</span><span class="tl__track"><span class="tl__bar" style="--a:66.67%;--w:6.94%" title="Bayer, Kaaro Health, Jan to May 2026"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><span>KPIT</span></span><span class="tl__label">KPIT</span><span class="tl__track"><span class="tl__bar" style="--a:73.61%;--w:4.17%" title="KPIT, Jun to Aug 2026"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><span>Tesla</span></span><span class="tl__label">Tesla</span><span class="tl__track"><span class="tl__bar tl__bar--now" style="--a:77.78%;--w:5.56%" title="Tesla, Sep 2026 to now"></span></span></div>
+          <div class="tl__row tl__axis" aria-hidden="true"><span></span><span></span><span class="tl__track tl__years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></span></div>
+        </div>
+      </div>
+      <ul class="rows work-rows">
+        <li data-stop="tesla"><span class="rows__name">Tesla, <span class="role">TPM intern, AI workflows</span></span><p>Own an AI localization tool (RAG, MCP) built with five teams; 80% less manual work in eight markets.</p><span class="rows__value">Sep 2026 to now</span></li>
+        <li data-stop="kpit"><span class="rows__name">KPIT, <span class="role">Technical program manager intern</span></span><p>Automated status reports for five teams in Python; prep fell from three days to 20 minutes.</p><span class="rows__value">Jun to Aug 2026</span></li>
+        <li data-stop="ise"><span class="rows__name">ISE, <span class="role">Technical product manager</span></span><p>Shipped ML fault detection to three sites: 90% of faults caught, $76K a year in savings approved.</p><span class="rows__value">Jan to May 2026</span></li>
+        <li data-stop="bayer"><span class="rows__name">Bayer and Kaaro Health, <span class="role">Business acceleration consultant</span></span><p>Designed an offline-first AWS setup and inventory dashboard for 79 clinics.</p><span class="rows__value">Jan to May 2026</span></li>
+        <li data-stop="viessmann"><span class="rows__name">Viessmann Climate Solutions, <span class="role">Product engineer</span></span><p>Built localized features for OneBase, used by 75,000 installers in 25 countries.</p><span class="rows__value">Aug 2024 to Dec 2025</span></li>
+        <li data-stop="carrier"><span class="rows__name">Carrier, <span class="role">Engineering leadership program</span></span><p>Three rotations; my fouling detection algorithm generated $240K a year.</p><span class="rows__value">Aug 2022 to Jul 2024</span></li>
       </ul>
     </div>
+  </section>
 
-    <!-- KPIT -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Technical Program Manager Intern</div>
-          <div class="exp-meta">
-            <span class="exp-company">KPIT</span>
-            <span class="exp-loc">· Columbus, IN</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Jun 2026 to Aug 2026</span>
-          <span class="tag">TPM</span>
-        </div>
-      </div>
-      <ul class="exp-bullets">
-        <li>Automated recurring weekly status reports and scrum sheets for <strong>5 teams</strong> in Python, consolidating inputs into one view and cutting prep from <strong>3 days to 20 minutes</strong>; flagged high priority by the Vice President and Americas Head.</li>
-        <li>Shipped a React dashboard mapping engineer skills and gaps by experience level, giving managers data for resource planning, and presented it to managers and the training team.</li>
-      </ul>
+  <!-- word-highlight: one statement of 12 to 40 words in its own section, one strong word in <strong> -->
+  <section class="section statement" id="path" data-moment="word-highlight" aria-label="How I got here">
+    <div class="wrap">
+      <p class="t-label">How I got here</p>
+      <p class="mo-wh__text">I trained in electronics at NIT Trichy, spent three years building B2B products at Carrier and Viessmann, and now run <strong>AI programs</strong> at Tesla while finishing an engineering management degree at Purdue.</p>
     </div>
+  </section>
 
-    <!-- ISE -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Technical Product Manager</div>
-          <div class="exp-meta">
-            <span class="exp-company">
-              <span class="org-logo-stack">
-                <img class="org-logo" src="assets/logos/ise.png" alt="ISE logo" loading="lazy"/>
-              </span>
-              ISE
-            </span>
-            <span class="exp-loc">· West Lafayette, IN</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Jan 2026 to May 2026</span>
-          <span class="tag">ML Product</span>
-        </div>
+  <section class="section" id="projects" style="--hm: 2" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h">Four products I built outside work</h2>
+        <p>Two hackathon and course prototypes, an internal tool, and a published paper.</p>
       </div>
-      <ul class="exp-bullets">
-        <li>Shipped an ML fault-detection product to <strong>3 live production sites</strong>, detecting <strong>90% of faults</strong> across <strong>200+ industrial assets</strong> with CNN and signal processing, partnering with engineering, data science, and operations.</li>
-        <li>Presented the business case, tradeoffs, and success metrics to C-suite leadership, winning approval for <strong>$76K in annual savings</strong>.</li>
-      </ul>
+      <div class="grid">
+        <a class="card span-3" href="https://lodge-project-hackathon-kf92hl9ep.vercel.app/" target="_blank" rel="noopener">
+          <div class="card__art card__art--type" role="img" aria-label="First place"><span>1st</span></div>
+          <h3>Lodge</h3>
+          <p>Matches people who just moved to a city by their daily routines. Shipped to live users in 48 hours.</p>
+          <span class="card__meta">1st place, MEMPC AI Product Hackathon, Apr 2026</span>
+        </a>
+        <a class="card span-3" href="https://course-assist.vercel.app/" target="_blank" rel="noopener">
+          <div class="card__art" role="img" aria-label="Built with Python and OpenAI"><img src="assets/icons/python.svg" alt="" width="256" height="255" loading="lazy"><img src="assets/icons/openai.svg" alt="" width="256" height="260" loading="lazy"></div>
+          <h3>Claro</h3>
+          <p>A RAG pipeline over 200 syllabi that maps how courses connect; testing cut irrelevant results by 45%.</p>
+          <span class="card__meta">Knowledge graph prototype, Apr 2026</span>
+        </a>
+        <article class="card span-3 m-nolift">
+          <div class="card__art" role="img" aria-label="Built with Claude and Python"><img src="assets/icons/claude.svg" alt="" width="256" height="257" loading="lazy"><img src="assets/icons/python.svg" alt="" width="256" height="255" loading="lazy"></div>
+          <h3>PMO risk scanner</h3>
+          <p>Pulls risks and dependencies out of enterprise project data into one portfolio view.</p>
+          <span class="card__meta">Claude API and Python, 2026</span>
+        </article>
+        <article class="card span-3 m-nolift">
+          <div class="card__art" role="img" aria-label="Built on the WhatsApp API"><img src="assets/icons/whatsapp.svg" alt="" width="256" height="258" loading="lazy"></div>
+          <h3>ReadyPing</h3>
+          <p>WhatsApp alerts tell customers of small eateries when their order is ready, with no new hardware.</p>
+          <span class="card__meta">International Journal of Computer Applications</span>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <!-- Bayer -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Business Acceleration Consultant</div>
-          <div class="exp-meta">
-            <span class="exp-company">
-              <span class="org-logo-stack">
-                <img class="org-logo" src="assets/logos/bayer.png" alt="Bayer logo" loading="lazy"/>
-              </span>
-              Bayer · Kaaro Health
-            </span>
-            <span class="exp-loc">· West Lafayette, IN</span>
-          </div>
+  <section class="section" id="skills" style="--hm: 2" aria-labelledby="skills-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="skills-h">Program, analytics and AI skills</h2>
+          <p>Certified Scrum Product Owner since October 2025.</p>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Jan 2026 to May 2026</span>
-          <span class="tag">Consulting</span>
-        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Program and product</span><p>Requirements, milestones and dependencies, risk tracking, resource planning, Agile and Scrum</p></li>
+          <li><span class="rows__name">Business analytics</span><p>Market sizing, scenario models, cost and savings cases, SQL, Tableau and Power BI dashboards</p></li>
+          <li><span class="rows__name">AI</span><p>LLM agents, RAG, MCP, text-to-SQL, and reviewing model output before it reaches a decision</p></li>
+          <li><span class="rows__name">Domains</span><p>B2B SaaS, market insights, industrial ML and predictive maintenance</p></li>
+        </ul>
       </div>
-      <ul class="exp-bullets">
-        <li>Designed an offline-first AWS architecture and built a live inventory analytics dashboard consolidating data across a <strong>79-clinic network</strong>.</li>
-        <li>Presented the solution to the CTO of Kaaro Health, projecting a <strong>25–35% stockout reduction</strong> and <strong>12–18% procurement cost reduction</strong>.</li>
-      </ul>
+      <div class="tools span-6 start-7" data-visual role="img" aria-label="Tools I use: Jira, Python, Tableau, Claude, ChatGPT, React, AWS, WhatsApp API"><span><img src="assets/icons/jira.svg" alt="" width="256" height="256" loading="lazy">Jira</span><span><img src="assets/icons/python.svg" alt="" width="256" height="255" loading="lazy">Python</span><span><img src="assets/icons/tableau.svg" alt="" width="256" height="251" loading="lazy">Tableau</span><span><img src="assets/icons/claude.svg" alt="" width="256" height="257" loading="lazy">Claude</span><span><img src="assets/icons/openai.svg" alt="" width="256" height="260" loading="lazy">ChatGPT</span><span><img src="assets/icons/react.svg" alt="" width="256" height="228" loading="lazy">React</span><span><img src="assets/icons/aws.svg" alt="" width="256" height="153" loading="lazy">AWS</span><span><img src="assets/icons/whatsapp.svg" alt="" width="256" height="258" loading="lazy">WhatsApp API</span></div>
     </div>
+  </section>
 
-    <!-- Viessmann: Product Engineer -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Product Engineer</div>
-          <div class="exp-meta">
-            <span class="exp-company">
-              <span class="org-logo-stack">
-                <img class="org-logo" src="assets/logos/carrier.png" alt="Carrier logo" loading="lazy"/>
-                <img class="org-logo" src="assets/logos/viessmann.png" alt="Viessmann logo" loading="lazy"/>
-              </span>
-              Viessmann Climate Solutions (Carrier Company)
-            </span>
-            <span class="exp-loc">· Hyderabad, India</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Aug 2024 to Dec 2025</span>
-          <span class="tag">CSPO Certified</span>
+  <section class="section" id="education" style="--hm: 2" aria-labelledby="education-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="education-h">Purdue, NIT Trichy and six certificates</h2>
+        <p>M.S. Engineering Management at Purdue (GPA 4.0, to Dec 2027); B.Tech in electronics at NIT Trichy (GPA 3.51, 2022).</p>
+      </div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+            <li data-peek-to="cspo" tabindex="0"><span class="rows__name">Certified Scrum Product Owner</span><p>Scrum Alliance, valid to Oct 2027</p><span class="rows__value">Oct 2025</span></li>
+            <li data-peek-to="ai" tabindex="0"><span class="rows__name">AI for Agile professionals</span><p>World of Agile</p><span class="rows__value">Nov 2025</span></li>
+            <li data-peek-to="mck" tabindex="0"><span class="rows__name">McKinsey Forward Program</span><p>McKinsey.org</p><span class="rows__value">Dec 2025</span></li>
+            <li data-peek-to="award" tabindex="0"><span class="rows__name">Impactful Award</span><p>Carrier, twice in 2025</p><span class="rows__value">Oct 2025</span></li>
+            <li data-peek-to="spm" tabindex="0"><span class="rows__name"><a class="link" href="https://coursera.org/verify/specialization/IBAS9TKD4SDR" target="_blank" rel="noopener">Software product management</a></span><p>University of Alberta on Coursera</p><span class="rows__value">Jun 2025</span></li>
+            <li data-peek-to="meta" tabindex="0"><span class="rows__name"><a class="link" href="https://coursera.org/verify/672MLZGBH8JF" target="_blank" rel="noopener">Version control</a></span><p>Meta on Coursera</p><span class="rows__value">Jan 2024</span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill certs span-6 start-7">
+            <img class="frame__img" data-peek-for="cspo" src="assets/certifications/cspo.png" alt="Certified Scrum Product Owner certificate" data-source="client" data-subject="certificate" width="1024" height="788">
+            <img class="frame__img" data-peek-for="ai" src="assets/certifications/ai-agile-professionals.png" alt="AI for Agile professionals certificate" data-source="client" data-subject="certificate" hidden width="1024" height="573">
+            <img class="frame__img" data-peek-for="mck" src="assets/certifications/mckinsey-forward.png" alt="McKinsey Forward Program certificate" data-source="client" data-subject="certificate" hidden width="1024" height="784">
+            <img class="frame__img" data-peek-for="award" src="assets/proofs/impactful-award.png" alt="Impactful Award certificate" data-source="client" data-subject="certificate" hidden width="1024" height="563">
+            <img class="frame__img" data-peek-for="spm" src="assets/certifications/software-product-management.png" alt="Software product management certificate" data-source="client" data-subject="certificate" hidden width="1024" height="792">
+            <img class="frame__img" data-peek-for="meta" src="assets/certifications/meta-version-control.png" alt="Version control certificate" data-source="client" data-subject="certificate" hidden width="1024" height="789">
         </div>
       </div>
-      <ul class="exp-bullets">
-        <li>Built Heating Systems, Battery, and Message List modules in the <strong>ViGuide</strong> app, including heating and battery overviews for the VitoCharge home battery, localized for international markets.</li>
-        <li>Contributed to <strong>OneBase NextGen</strong>, Viessmann’s flagship B2B platform for <strong>75,000+ installers in 25 countries</strong>, partnering with engineering teams across the EU and India to ship localized features.</li>
-      </ul>
     </div>
+  </section>
+</main>
 
-    <!-- ELP -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Engineering Leadership Program Associate</div>
-          <div class="exp-meta">
-            <span class="exp-company">
-              <span class="org-logo-stack">
-                <img class="org-logo" src="assets/logos/carrier.png" alt="Carrier logo" loading="lazy"/>
-              </span>
-              Carrier
-            </span>
-            <span class="exp-loc">· Hyderabad, India</span>
-          </div>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Hiring a TPM for AI programs</h2>
+        <p>I’m in West Lafayette, Indiana, finish at Purdue in December 2027 and will relocate.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:pkdevadathan@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Devadathan P K</a>
+          <p class="footer__lede">Technical program manager for AI workflows.</p>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Aug 2022 to Jul 2024</span>
-          <span class="tag green">3 Rotations</span>
-        </div>
+        <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#work">Experience</a></li><li><a href="#projects">Projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>More</h3><ul><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Profiles</h3><ul><li><a href="https://www.linkedin.com/in/pkdevadathan" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/pkdevadathan" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:pkdevadathan@gmail.com">Email</a></li><li><a href="tel:+17654766200">Phone</a></li></ul></div>
       </div>
-      <p style="color:var(--muted);font-size:0.88rem;margin-top:0.8rem;">Selected for Carrier's competitive ELP, completing three global 8-month rotations to develop engineering and product leadership.</p>
-      <div class="exp-nested">
-        <div class="exp-nested-title">Rotations</div>
-        <div class="rotation-grid">
-          <div class="rotation-card">
-            <div class="rotation-brand">
-              <img src="assets/logos/automated-logic.png" alt="Automated Logic" loading="lazy"/>
-            </div>
-            <div class="rotation-name">Building Automation Products</div>
-            <ul class="rotation-bullets">
-              <li>Improved app load time by <strong>41%</strong> via React migration for Equipment Touch B2B app.</li>
-              <li>Achieved <strong>100% critical vulnerability resolution</strong> post-penetration testing for regulated industry customers.</li>
-            </ul>
-          </div>
-          <div class="rotation-card">
-            <div class="rotation-brand">
-              <img src="assets/logos/ultrasync.png" alt="Ultrasync Empowered" loading="lazy"/>
-            </div>
-            <div class="rotation-name">Security Systems</div>
-            <ul class="rotation-bullets">
-              <li>Led redesign of <strong>Ultrasync V2</strong> security management portal for large-scale deployments.</li>
-              <li>Cut background job runtime by <strong>33%</strong> through Sidekiq optimization analysis.</li>
-            </ul>
-          </div>
-          <div class="rotation-card">
-            <div class="rotation-brand rotation-brand--dark">
-              <img src="assets/logos/carrier-abound.png" alt="Carrier Abound" loading="lazy"/>
-            </div>
-            <div class="rotation-name">Carrier Product Analytics</div>
-            <ul class="rotation-bullets">
-              <li>Generated <strong>$240K annual revenue</strong> via condenser fouling detection algorithm for 500+ HVAC units.</li>
-              <li>Eliminated <strong>224 hrs/month</strong> of manual work by automating maintenance reporting pipeline.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Chandhar Research Labs: Research Intern -->
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Research Intern</div>
-          <div class="exp-meta">
-            <span class="exp-company">Chandhar Research Labs</span>
-            <span class="exp-loc">· Chennai, India</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
-          <span class="exp-date">Mar 2021 to May 2021</span>
-          <span class="tag">IoT Security</span>
-        </div>
-      </div>
-      <div class="project-logo-wrap">
-        <img class="project-org-logo" src="assets/logos/chandhar-labs.png" alt="Chandhar Research Labs" loading="lazy"/>
-      </div>
-      <ul class="exp-bullets">
-        <li>Built an IoT security testbed to detect and analyze DoS/DDoS attack patterns.</li>
-        <li>Performed packet collection, filtering, and attack simulation using Python, Node-RED, and Wireshark.</li>
-        <li>Applied machine learning to analyze timing delays between messages and support real-time intrusion detection.</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">What I've Built</div>
-  <h2>Projects</h2>
-  <div class="projects-grid reveal">
-    <div class="project-card">
-      <div class="project-icon">🏠</div>
-      <div class="project-title">Lodge</div>
-      <p class="project-desc">
-        Won 1st place by shipping an MVP for live users in a 48-hour sprint, owning product definition and execution against top teams from Duke, Cornell, and other universities. Architected a social infrastructure platform that matches relocated individuals based on repeated behavioral proximity and shared everyday routines.
-        <br/><br/>
-        <em style="color:var(--accent2);font-size:0.82rem;">1st Place, MEMPC AI Product Hackathon Finals 2026 · Top 7 Universities · Apr 2026</em>
-      </p>
-      <a
-        class="cert-link"
-        href="https://lodge-project-hackathon-kf92hl9ep.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >View project</a>
-      <div class="project-tags">
-        <span class="tag">Geolocation</span>
-        <span class="tag">Behavioral AI</span>
-        <span class="tag green">1st Place</span>
-        <span class="tag">Purdue</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">📚</div>
-      <div class="project-title">Claro</div>
-      <p class="project-desc">
-        AI knowledge graph POC for connected learning. Built and tested an agentic RAG pipeline in Python over <strong>200+ syllabi</strong>, using metrics-driven evaluation to cut irrelevant results by <strong>45%</strong>. Maps concept dependency graphs so students see how coursework connects—and surfaces the missing prerequisite when a concept is not landing.
-        <br/><br/>
-        <em style="color:var(--accent2);font-size:0.82rem;">Apr 2026</em>
-      </p>
-      <a
-        class="cert-link"
-        href="https://course-assist.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >View project</a>
-      <div class="project-tags">
-        <span class="tag">RAG</span>
-        <span class="tag">Python</span>
-        <span class="tag green">Knowledge Graph</span>
-        <span class="tag">OpenAI</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">🧭</div>
-      <div class="project-title">PMO Risk & Dependency Scanner</div>
-      <p class="project-desc">
-        Built an AI tool that surfaces risks and dependencies from enterprise project data into a portfolio-level view, with AI outputs reviewed for accuracy and validated with enterprise stakeholders.
-        <br/><br/>
-        <em style="color:var(--accent2);font-size:0.82rem;">Claude API · Python · 2026</em>
-      </p>
-      <div class="project-tags">
-        <span class="tag">Claude API</span>
-        <span class="tag">Python</span>
-        <span class="tag green">PMO</span>
-        <span class="tag">Risk</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">🍽️</div>
-      <div class="project-title">ReadyPing</div>
-      <p class="project-desc">
-        Minimizing queue congestion in small eateries through smart collection alerts. Delivered a WhatsApp-native solution with zero hardware changes, separating kitchen readiness from customer presence to improve flow without disrupting existing POS systems.
-        <br/><br/>
-        <em style="color:var(--accent2);font-size:0.82rem;">Published in International Journal of Computer Applications</em>
-      </p>
-      <div class="project-tags">
-        <span class="tag">WhatsApp API</span>
-        <span class="tag">Mobile-first</span>
-        <span class="tag green">Published</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">⚡</div>
-      <div class="project-title">SRAM In-Memory Computation</div>
-      <p class="project-desc">
-        Analyzed AI architecture trade-offs: 2.5× speed improvement vs. 35% power reduction for edge devices. Research explores how SRAM architectures can accelerate on-device AI inference while managing energy constraints.
-        <br/><br/>
-        <em style="color:var(--accent2);font-size:0.82rem;">Published in TechRxiv & IJERT</em>
-      </p>
-      <div class="project-tags">
-        <span class="tag">SRAM</span>
-        <span class="tag">AI Hardware</span>
-        <span class="tag green">Published</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">📦</div>
-      <div class="project-title">Bulk Export Job Optimization (POC)</div>
-      <p class="project-desc">
-        Benchmarked Sidekiq vs Delayed Job to reduce background-job bottlenecks for large exports.
-        <br/><br/>
-        Demonstrated higher throughput and scalability improvements for high-volume job execution.
-      </p>
-      <div class="project-tags">
-        <span class="tag">Performance</span>
-        <span class="tag">Optimization</span>
-        <span class="tag green">POC</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">🛡️</div>
-      <div class="project-title">Machine Learning-based IoT Security Testbed</div>
-      <p class="project-desc">
-        Built an IoT security testbed using Python, Node-RED, and Wireshark to detect and analyze DoS/DDoS patterns.
-        <br/><br/>
-        Applied machine learning to analyze timing delays and packet behavior for intrusion detection and resilience.
-      </p>
-      <div class="project-tags">
-        <span class="tag">IoT</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag green">Security</span>
-      </div>
-    </div>
-    <div class="project-card">
-      <div class="project-icon">🌿</div>
-      <div class="project-title">Smart Garden (IoT)</div>
-      <p class="project-desc">
-        Developed a low-cost IoT greenhouse system for tomato cultivation with sensors for temperature, humidity, light, and soil moisture.
-        <br/><br/>
-        Enabled automated irrigation and real-time monitoring via smartphone integration.
-      </p>
-      <div class="project-tags">
-        <span class="tag">IoT</span>
-        <span class="tag">Automation</span>
-        <span class="tag green">Prototype</span>
+      <div class="footer__legal">
+        <span>&copy; 2026 Devadathan P K</span>
+        <span>Company names and logos are trademarks of their owners</span>
       </div>
     </div>
   </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">My Toolkit</div>
-  <h2>Skills</h2>
-  <div class="skills-layout reveal">
-    <div class="skill-group">
-      <div class="skill-group-title">Program & Product</div>
-      <div class="skill-pills">
-        <span class="skill-pill">Requirements Gathering</span>
-        <span class="skill-pill">Milestones & Dependencies</span>
-        <span class="skill-pill">Risk Tracking</span>
-        <span class="skill-pill">Resource Planning</span>
-        <span class="skill-pill">Agile / Scrum</span>
-        <span class="skill-pill">CSPO Certified</span>
-        <span class="skill-pill">Jira</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Business Analytics</div>
-      <div class="skill-pills">
-        <span class="skill-pill">Trend & Risk Analysis</span>
-        <span class="skill-pill">Scenario Modeling</span>
-        <span class="skill-pill">Cost & Savings Analysis</span>
-        <span class="skill-pill">Dashboards</span>
-        <span class="skill-pill">SQL</span>
-        <span class="skill-pill">Python</span>
-        <span class="skill-pill">Tableau</span>
-        <span class="skill-pill">Power BI</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">AI Tools</div>
-      <div class="skill-pills">
-        <span class="skill-pill">LLM Agents</span>
-        <span class="skill-pill">RAG</span>
-        <span class="skill-pill">MCP</span>
-        <span class="skill-pill">Text-to-SQL</span>
-        <span class="skill-pill">Claude</span>
-        <span class="skill-pill">ChatGPT</span>
-        <span class="skill-pill">Gemini</span>
-        <span class="skill-pill">AI Output Review</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Domain</div>
-      <div class="skill-pills">
-        <span class="skill-pill">B2B SaaS</span>
-        <span class="skill-pill">Market Insights</span>
-        <span class="skill-pill">Industrial ML</span>
-        <span class="skill-pill">Predictive Maintenance</span>
-        <span class="skill-pill">React</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="section-label">Proof of Work</div>
-  <h2>Certifications & Achievements</h2>
-  <div class="cert-grid reveal">
-    <article class="cert-card">
-      <img class="cert-image" src="assets/certifications/cspo.png" alt="CSPO certificate" loading="lazy"/>
-      <div class="cert-content">
-        <div class="cert-title">Certified Scrum Product Owner (CSPO)</div>
-        <div class="cert-meta">Scrum Alliance · Issued Oct 2025 · Expires Oct 2027</div>
-      </div>
-    </article>
-    <article class="cert-card">
-      <img class="cert-image" src="assets/certifications/mckinsey-forward.png" alt="McKinsey Forward Program certificate" loading="lazy"/>
-      <div class="cert-content">
-        <div class="cert-title">McKinsey Forward Program</div>
-        <div class="cert-meta">McKinsey.org · Issued Dec 2025</div>
-      </div>
-    </article>
-    <article class="cert-card">
-      <img class="cert-image" src="assets/certifications/ai-agile-professionals.png" alt="Artificial Intelligence for Agile Professionals certificate" loading="lazy"/>
-      <div class="cert-content">
-        <div class="cert-title">Artificial Intelligence (AI) for Agile Professionals</div>
-        <div class="cert-meta">World of Agile · Issued Nov 2025</div>
-      </div>
-    </article>
-    <article class="cert-card">
-      <img class="cert-image" src="assets/certifications/software-product-management.png" alt="Software Product Management Specialization certificate" loading="lazy"/>
-      <div class="cert-content">
-        <div class="cert-title">Software Product Management Specialization</div>
-        <div class="cert-meta">University of Alberta (Coursera) · Issued Jun 2025</div>
-        <a
-          class="cert-link"
-          href="https://coursera.org/verify/specialization/IBAS9TKD4SDR"
-          target="_blank"
-          rel="noopener noreferrer"
-        >View certificate</a>
-      </div>
-    </article>
-    <article class="cert-card">
-      <img class="cert-image" src="assets/certifications/meta-version-control.png" alt="Version Control by Meta certificate" loading="lazy"/>
-      <div class="cert-content">
-        <div class="cert-title">Version Control</div>
-        <div class="cert-meta">Meta (Coursera) · Issued Jan 2024</div>
-        <a
-          class="cert-link"
-          href="https://coursera.org/verify/672MLZGBH8JF"
-          target="_blank"
-          rel="noopener noreferrer"
-        >View certificate</a>
-      </div>
-    </article>
-    <article class="cert-card">
-      <img class="cert-image" src="assets/proofs/impactful-award.png" alt="Carrier Impactful Award certificate" loading="lazy"/>
-      <div class="cert-content">
-        <div class="cert-title">Impactful Award</div>
-        <div class="cert-meta">Carrier · Issued Oct 2025 (also Jun 2025)</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="section-label">Academic Background</div>
-  <h2>Education</h2>
-  <div class="edu-grid reveal">
-    <div class="edu-card">
-      <div class="edu-logo-wrap">
-        <img class="edu-school-logo" src="assets/logos/purdue.png" alt="Purdue University logo" loading="lazy"/>
-      </div>
-      <div class="edu-degree">M.S. Engineering Management</div>
-      <div class="edu-school">Purdue University</div>
-      <div class="edu-dates">Jan 2026 to Dec 2027 · West Lafayette, IN</div>
-      <span class="edu-gpa">⭐ GPA: 4.0 / 4.0</span>
-    </div>
-    <div class="edu-card">
-      <div class="edu-logo-wrap">
-        <img class="edu-school-logo" src="assets/logos/nit-trichy.png" alt="NIT Tiruchirappalli logo" loading="lazy"/>
-      </div>
-      <div class="edu-degree">B.Tech, Electronics and Communication Engineering + Minor in Management</div>
-      <div class="edu-school">NIT Trichy</div>
-      <div class="edu-dates">Jul 2018 to May 2022 · Trichy, India</div>
-      <span class="edu-gpa">GPA: 3.51 / 4.0</span>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-wrapper reveal">
-    <div class="section-label">Say Hello</div>
-    <h2>Let's connect.</h2>
-    <p class="contact-desc">
-      Currently a TPM Intern at Tesla working on AI workflows and market insights.
-      Open to full-time TPM / product / AI program roles and happy to relocate.
-    </p>
-    <div class="contact-links">
-      <a href="mailto:pkdevadathan@gmail.com" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
-        pkdevadathan@gmail.com
-      </a>
-      <a href="tel:+17654766200" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.11 2.18 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.19 6.19l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        +1 765 476 6200
-      </a>
-      <a href="https://github.com/pkdevadathan" target="_blank" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/pkdevadathan" target="_blank" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        LinkedIn
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>Designed & built by Devadathan P K · West Lafayette, IN</p>
 </footer>
 
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.1 });
-  reveals.forEach(r => observer.observe(r));
-  function revealInView() {
-    reveals.forEach(r => {
-      const rect = r.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) r.classList.add('visible');
-    });
-  }
-  window.addEventListener('load', revealInView);
-  window.addEventListener('hashchange', () => setTimeout(revealInView, 50));
-
-  // Active nav link highlight
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 100) current = s.id;
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--text)' : '';
-    });
-  });
-</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
