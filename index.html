@@ -56,10 +56,28 @@
   .work-rows .role { font-weight: 400; }
   .card__art { --p-h: 140px; height: var(--p-h); margin: 0 0 var(--s-5); display: flex; align-items: center; justify-content: center; gap: var(--s-5); border-radius: var(--r-md); background: var(--g-main, var(--bg)); }
   .card__art img { width: 48px; height: 48px; }
-  .card__art--type span { font: var(--display-weight) 72px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--accent); }
+  .card__art--type span { text-align: center; font: var(--display-weight) 56px/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--accent); }
   .card__meta { color: var(--muted); font-size: var(--t-small); }
   #projects .card { align-content: start; }
-  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); min-height: 420px; }
+  .card__shot { height: 340px; margin: 0 0 var(--s-5); border-radius: var(--r-md); overflow: hidden; background: #fff; }
+  .card__shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .card--feature > p { max-width: 60ch; }
+  #more-projects .card__art { --p-h: 80px; margin-bottom: var(--s-4); }
+  #more-projects .card__art--type span { font-size: 36px; line-height: 1.05; }
+  #more-projects .card { gap: var(--s-2); }
+  @media (max-width: 1279px) { .card__shot { height: 240px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #more-projects { --h: 2; } #more-projects .card { grid-column: span 6; } #more-projects .card__art { --p-h: 150px; } }
+  @media (max-width: 639px) {
+    .card__shot { height: 200px; }
+    #more-projects .card { display: grid; grid-template-columns: 168px minmax(0, 1fr); row-gap: var(--s-2); column-gap: var(--s-4); align-items: start; }
+    #more-projects .card__art { --p-h: 112px; margin: 0; grid-column: 1; grid-row: 1 / span 2; }
+    #more-projects .card > h3 { grid-column: 2; grid-row: 1; }
+    #more-projects .card > .card__meta { grid-column: 2; grid-row: 2; }
+    #more-projects .card > p { grid-column: 1 / -1; grid-row: 3; }
+    #more-projects .card__art img { width: 32px; height: 32px; }
+    #more-projects .card__art--type span { font-size: 24px; }
+  }
+  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); min-height: 690px; }
   .tools span { display: grid; justify-items: center; gap: var(--s-3); font-size: var(--t-small); font-weight: 500; text-align: center; }
   .tools img { width: 40px; height: 40px; }
   .certs { background: #fff; min-width: 0; }
@@ -73,7 +91,7 @@
     .tl__label { font-size: var(--t-small); }
     .tl__years > span { min-width: 0; white-space: nowrap; }
     .tl__years > span:nth-child(even) { font-size: 0; }
-    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s-6); min-height: 560px; align-content: space-evenly; }
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s-6); min-height: 800px; align-content: space-evenly; }
     .card__art { --p-h: 96px; }
     .work-rows > li, #education .rows > li { grid-template-columns: minmax(0, 1fr); }
     .work-rows .rows__value, #education .rows__value { grid-column: 1; grid-row: 2; text-align: left; font-size: var(--t-small); }
@@ -93,14 +111,14 @@
 <!-- type: service (a person is hired: technical program manager)
      deal: hero split (re-dealt: photo needed the map picture, film needs a film), nav nav-split, close close-type,
      footer footer-dark, rhythm space, buttons tonal, mark dots, palette swap-pastels, type hanken (source-serif failed hero-lines at 1440)
-     moments: word-highlight in #path -->
+     moments: word-highlight in #path; projects moved first as the highlight (client brief) -->
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Devadathan P K</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#work">Experience</a></div>
       <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Experience</a></div>
       <div class="nav__item"><a class="nav__link" href="#skills">Skills</a></div>
       <div class="nav__item"><a class="nav__link" href="#education">Education</a></div>
     </nav>
@@ -120,10 +138,10 @@
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Open to full-time TPM, product and AI program roles</p>
         <h1 id="hero-h">Technical program manager for AI workflows</h1>
         <p class="hero__lead">I’m Devadathan. At Tesla I run an AI localization tool built with five teams; it cut manual effort by 80% across eight markets.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:pkdevadathan@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See my experience</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:pkdevadathan@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See my projects</a></div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="assets/profile.png" alt="Portrait of Devadathan P K in a dark suit and striped tie" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="portrait" width="1024" height="682">
+        <img src="assets/profile.png" srcset="assets/profile-720.jpg 720w, assets/profile.png 1024w" sizes="(max-width: 639px) 342px, (max-width: 1279px) 45vw, 628px" alt="Portrait of Devadathan P K in a dark suit and striped tie" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="portrait" width="1024" height="682">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Now</span><span>Indianapolis</span></div>
           <div class="ly-float__title">TPM intern, AI workflows at Tesla</div>
@@ -131,6 +149,76 @@
       </div>
     </div></div>
   </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h">Lodge and Claro, two live AI products</h2>
+        <p>Both are live today: open either one to try it.</p>
+      </div>
+      <div class="grid">
+          <a class="card card--feature span-6" href="https://lodge-project-hackathon-kf92hl9ep.vercel.app/" target="_blank" rel="noopener">
+            <div class="card__shot frame"><img class="frame__img" src="assets/projects/lodge.jpg" srcset="assets/projects/lodge-640.jpg 640w, assets/projects/lodge.jpg 1120w" sizes="(max-width: 639px) 342px, (max-width: 1279px) 45vw, 628px" alt="The Lodge home screen: let everyday routines feel a little less solitary" width="1120" height="1232" loading="lazy" data-source="client" data-subject="product screen"></div>
+            <h3>Lodge</h3>
+            <p>Matches people who just moved to a city by the routines they already share. We shipped the MVP to live users in 48 hours; I owned product definition and execution.</p>
+            <span class="card__meta">1st place, MEMPC AI Product Hackathon finals, Apr 2026</span>
+          </a>
+          <a class="card card--feature span-6" href="https://course-assist.vercel.app/" target="_blank" rel="noopener">
+            <div class="card__shot frame"><img class="frame__img" src="assets/projects/claro.jpg" srcset="assets/projects/claro-640.jpg 640w, assets/projects/claro.jpg 1280w" sizes="(max-width: 639px) 342px, (max-width: 1279px) 45vw, 628px" alt="The Claro home screen: your LMS gives you the grade, we make it clear" width="1280" height="629" loading="lazy" data-source="client" data-subject="product screen"></div>
+            <h3>Claro</h3>
+            <p>An agentic RAG pipeline over 200 syllabi that maps how concepts depend on each other and finds the prerequisite a student is missing. Testing cut irrelevant results by 45%.</p>
+            <span class="card__meta">Knowledge graph proof of concept, Apr 2026</span>
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more-projects" style="--hm: 2" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-h">Six more projects</h2>
+      </div>
+      <div class="grid">
+        <article class="card span-4 m-nolift">
+          <div class="card__art" role="img" aria-label="Built with Claude and Python"><img src="assets/icons/claude.svg" alt="" width="48" height="48" loading="lazy"><img src="assets/icons/python.svg" alt="" width="48" height="48" loading="lazy"></div>
+          <h3>PMO risk scanner</h3>
+          <p>Pulls risks and dependencies from project data into one portfolio view.</p>
+          <span class="card__meta">Claude API and Python, 2026</span>
+        </article>
+        <article class="card span-4 m-nolift">
+          <div class="card__art" role="img" aria-label="Built on the WhatsApp API"><img src="assets/icons/whatsapp.svg" alt="" width="48" height="48" loading="lazy"></div>
+          <h3>ReadyPing</h3>
+          <p>WhatsApp alerts tell eatery customers their order is ready. No new hardware.</p>
+          <span class="card__meta">Published in IJCA</span>
+        </article>
+        <article class="card span-4 m-nolift">
+          <div class="card__art card__art--type" role="img" aria-label="2.5 times the speed"><span>2.5×</span></div>
+          <h3>SRAM in-memory computing</h3>
+          <p>Compared SRAM designs for on-device AI: 2.5× the speed or 35% less power.</p>
+          <span class="card__meta">Published in TechRxiv and IJERT</span>
+        </article>
+        <article class="card span-4 m-nolift">
+          <div class="card__art card__art--type" role="img" aria-label="Two job queues compared"><span>2 queues</span></div>
+          <h3>Bulk export benchmark</h3>
+          <p>Benchmarked Sidekiq against Delayed Job and showed higher export throughput.</p>
+          <span class="card__meta">Performance proof of concept</span>
+        </article>
+        <article class="card span-4 m-nolift">
+          <div class="card__art" role="img" aria-label="Built with Python"><img src="assets/icons/python.svg" alt="" width="48" height="48" loading="lazy"></div>
+          <h3>IoT security testbed</h3>
+          <p>Spots DoS and DDoS attacks with ML on message timing, Node-RED and Wireshark.</p>
+          <span class="card__meta">Chandhar Research Labs, 2021</span>
+        </article>
+        <article class="card span-4 m-nolift">
+          <div class="card__art card__art--type" role="img" aria-label="Four sensors"><span>4 sensors</span></div>
+          <h3>Smart garden</h3>
+          <p>A tomato greenhouse that waters itself and reports to a phone.</p>
+          <span class="card__meta">IoT prototype</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <section class="section g2" id="work" aria-labelledby="work-h">
     <div class="wrap">
@@ -144,8 +232,8 @@
           <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/purdue.png" alt="" width="83" height="56" loading="lazy"></span><span class="tl__label">Purdue M.S.</span><span class="tl__track"><span class="tl__bar tl__bar--study" style="--a:66.67%;--w:33.33%" title="Purdue M.S., Jan 2026 to Dec 2027"></span></span></div>
           <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/ise.png" alt="" width="70" height="56" loading="lazy"></span><span class="tl__label">ISE</span><span class="tl__track"><span class="tl__bar" style="--a:66.67%;--w:6.94%" title="ISE, Jan to May 2026"></span></span></div>
           <div class="tl__row"><span class="tl__logo"><img src="assets/logos/small/bayer.png" alt="" width="61" height="56" loading="lazy"></span><span class="tl__label">Bayer, Kaaro Health</span><span class="tl__track"><span class="tl__bar" style="--a:66.67%;--w:6.94%" title="Bayer, Kaaro Health, Jan to May 2026"></span></span></div>
-          <div class="tl__row"><span class="tl__logo"><span>KPIT</span></span><span class="tl__label">KPIT</span><span class="tl__track"><span class="tl__bar" style="--a:73.61%;--w:4.17%" title="KPIT, Jun to Aug 2026"></span></span></div>
-          <div class="tl__row"><span class="tl__logo"><span>Tesla</span></span><span class="tl__label">Tesla</span><span class="tl__track"><span class="tl__bar tl__bar--now" style="--a:77.78%;--w:5.56%" title="Tesla, Sep 2026 to now"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/kpit.svg" alt="" width="74" height="21" loading="lazy"></span><span class="tl__label">KPIT</span><span class="tl__track"><span class="tl__bar" style="--a:73.61%;--w:4.17%" title="KPIT, Jun to Aug 2026"></span></span></div>
+          <div class="tl__row"><span class="tl__logo"><img src="assets/logos/tesla.svg" alt="" width="24" height="24" loading="lazy"></span><span class="tl__label">Tesla</span><span class="tl__track"><span class="tl__bar tl__bar--now" style="--a:77.78%;--w:5.56%" title="Tesla, Sep 2026 to now"></span></span></div>
           <div class="tl__row tl__axis" aria-hidden="true"><span></span><span></span><span class="tl__track tl__years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></span></div>
         </div>
       </div>
@@ -167,42 +255,6 @@
       <p class="mo-wh__text">I trained in electronics at NIT Trichy, spent three years building B2B products at Carrier and Viessmann, and now run <strong>AI programs</strong> at Tesla while finishing an engineering management degree at Purdue.</p>
     </div>
   </section>
-
-  <section class="section" id="projects" style="--hm: 2" aria-labelledby="projects-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="projects-h">Four products I built outside work</h2>
-        <p>Two hackathon and course prototypes, an internal tool, and a published paper.</p>
-      </div>
-      <div class="grid">
-        <a class="card span-3" href="https://lodge-project-hackathon-kf92hl9ep.vercel.app/" target="_blank" rel="noopener">
-          <div class="card__art card__art--type" role="img" aria-label="First place"><span>1st</span></div>
-          <h3>Lodge</h3>
-          <p>Matches people who just moved to a city by their daily routines. Shipped to live users in 48 hours.</p>
-          <span class="card__meta">1st place, MEMPC AI Product Hackathon, Apr 2026</span>
-        </a>
-        <a class="card span-3" href="https://course-assist.vercel.app/" target="_blank" rel="noopener">
-          <div class="card__art" role="img" aria-label="Built with Python and OpenAI"><img src="assets/icons/python.svg" alt="" width="256" height="255" loading="lazy"><img src="assets/icons/openai.svg" alt="" width="256" height="260" loading="lazy"></div>
-          <h3>Claro</h3>
-          <p>A RAG pipeline over 200 syllabi that maps how courses connect; testing cut irrelevant results by 45%.</p>
-          <span class="card__meta">Knowledge graph prototype, Apr 2026</span>
-        </a>
-        <article class="card span-3 m-nolift">
-          <div class="card__art" role="img" aria-label="Built with Claude and Python"><img src="assets/icons/claude.svg" alt="" width="256" height="257" loading="lazy"><img src="assets/icons/python.svg" alt="" width="256" height="255" loading="lazy"></div>
-          <h3>PMO risk scanner</h3>
-          <p>Pulls risks and dependencies out of enterprise project data into one portfolio view.</p>
-          <span class="card__meta">Claude API and Python, 2026</span>
-        </article>
-        <article class="card span-3 m-nolift">
-          <div class="card__art" role="img" aria-label="Built on the WhatsApp API"><img src="assets/icons/whatsapp.svg" alt="" width="256" height="258" loading="lazy"></div>
-          <h3>ReadyPing</h3>
-          <p>WhatsApp alerts tell customers of small eateries when their order is ready, with no new hardware.</p>
-          <span class="card__meta">International Journal of Computer Applications</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="skills" style="--hm: 2" aria-labelledby="skills-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
@@ -264,7 +316,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Devadathan P K</a>
           <p class="footer__lede">Technical program manager for AI workflows.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#work">Experience</a></li><li><a href="#projects">Projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#more-projects">More projects</a></li><li><a href="#work">Experience</a></li></ul></div>
         <div class="span-2 footer__col"><h3>More</h3><ul><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Profiles</h3><ul><li><a href="https://www.linkedin.com/in/pkdevadathan" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/pkdevadathan" target="_blank" rel="noopener">GitHub</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:pkdevadathan@gmail.com">Email</a></li><li><a href="tel:+17654766200">Phone</a></li></ul></div>
